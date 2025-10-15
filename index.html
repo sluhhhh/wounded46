@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام الجرحى والمصابين – نسخة ويب متكاملة</title>
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/9/9d/Emblem_of_Yemen.svg">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f8f9fa;margin:0;padding:0;direction:rtl;text-align:right}
+    header{background:#1a472a;color:#fff;padding:20px;text-align:center;position:relative;overflow:hidden}
+    header img.logo{position:absolute;top:10px;left:10px;width:80px;height:80px;animation:fly 6s infinite ease-in-out alternate}
+    @keyframes fly{0%{transform:translateX(0) rotate(0deg);}50%{transform:translateX(10px) rotate(5deg);}100%{transform:translateX(-10px) rotate(-5deg);}}
+    nav{background:#d4af37;padding:10px;text-align:center}
+    nav button{margin:5px;padding:10px 15px;border:none;border-radius:8px;background:#1a472a;color:#fff;font-weight:bold;cursor:pointer;transition:0.3s}
+    nav button:hover{background:#155d36}
+    .content{padding:20px}
+    iframe{width:100%;height:80vh;border:none;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2)}
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Emblem_of_Yemen.svg" alt="شعار الجمهورية اليمنية" />
+    <h1>المنطقة العسكرية الخامسة – النظام الإلكتروني للجرحى والمصابين</h1>
+  </header>
+  <nav>
+    <button onclick="loadPage('login')">🔐 واجهة الدخول</button>
+    <button onclick="loadPage('dashboard')">📊 لوحة التحكم</button>
+    <button onclick="loadPage('finance')">💰 القسم المالي</button>
+    <button onclick="loadPage('reports')">🖨️ التقارير</button>
+    <button onclick="loadPage('settings')">⚙️ الإعدادات</button>
+  </nav>
+  <div class="content">
+    <iframe id="mainFrame" srcdoc="<h3 style='text-align:center;margin-top:40px;'>مرحباً بك في النظام الإلكتروني للجرحى والمصابين</h3>"></iframe>
+  </div>
+  <script>
+    const pages = {
+      login:`<div style='text-align:center;margin-top:50px'><h2>🔐 تسجيل الدخول</h2><input placeholder='اسم المستخدم'><br><input placeholder='كلمة المرور' type='password'><br><button style='margin-top:10px;padding:8px 16px;border:none;border-radius:6px;background:#1a472a;color:#fff;font-weight:bold;'>دخول</button></div>`,
+      dashboard:`<h2>📊 لوحة التحكم</h2><p>عرض إحصائيات الحالات والتقارير المختصرة.</p>`,
+      finance:`<h2>💰 القسم المالي</h2><p>إدارة السندات والصرفيات المالية للجرحى والمصابين.</p>`,
+      reports:`<h2>🖨️ التقارير الرسمية</h2><p>استعراض وطباعة وتصدير تقارير الحالات الرسمية.</p><button onclick=\"alert('تم فتح وحدة التقارير الرسمية')\">فتح التقارير</button>`,
+      settings:`<h2>⚙️ إعدادات النظام</h2><p>يمكنك تعديل الترويسة والشعارات والعناوين هنا.</p><button onclick=\"alert('تم فتح إعدادات الترويسة والشعارات')\">فتح الإعدادات</button>`
+    };
+
+    function loadPage(name){
+      document.getElementById('mainFrame').srcdoc = pages[name] || '<h3>الصفحة غير متوفرة</h3>';
+    }
+  </script>
+</body>
+</html>
